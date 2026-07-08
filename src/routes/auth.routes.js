@@ -1,7 +1,11 @@
 const express = require('express');
+const router = express.Router();
+const authController = require('../controllers/auth.controller')
 
-const authRouter = require('./routes/auth.routes');
-const app = express();
+//register route
+router.post('/register',authController.userRegisterController)
 
+// login route
+router.post('/login',authController.userLoginController)
 
-module.exports = app;
+module.exports = router;
